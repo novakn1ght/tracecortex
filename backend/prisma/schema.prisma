@@ -1,0 +1,18 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Report {
+  id        String   @id @default(uuid())
+  email     String
+  wallet    String
+  details   String
+  status    String   @default("Open")
+  createdAt DateTime @default(now())
+}
